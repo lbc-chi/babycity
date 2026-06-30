@@ -1,0 +1,650 @@
+/* ===== BabyCity 全局设计系统 ===== */
+/*
+ * 设计理念：温暖、柔和、可信赖的母婴电商风格
+ * 主色调：柔粉珊瑚（温暖关怀）+ 奶油暖黄（温馨亲和）
+ * 辅助色：浅蓝（清新信赖）+ 嫩绿（健康成长）
+ */
+
+/* ===== 1. CSS 变量（设计令牌）===== */
+:root {
+  /* 品牌色 - 柔和温暖的母婴配色 */
+  --color-primary: #f29c9f;
+  --color-primary-light: #f7bfc1;
+  --color-primary-dark: #e88488;
+  --color-primary-gradient: linear-gradient(135deg, #f29c9f 0%, #f8b8a0 100%);
+
+  /* 辅助色 - 奶油暖黄 */
+  --color-accent: #f5c77e;
+  --color-accent-light: #fae0b5;
+  --color-accent-gradient: linear-gradient(135deg, #f5c77e 0%, #f8d9a0 100%);
+
+  /* 第二辅助色 - 清新浅蓝 */
+  --color-secondary: #89c4e8;
+  --color-secondary-light: #b3daf0;
+  --color-secondary-gradient: linear-gradient(135deg, #89c4e8 0%, #a8d8f0 100%);
+
+  /* 成长绿 */
+  --color-green: #8dd4b0;
+  --color-green-light: #b8e6cf;
+
+  /* 功能色（柔和化） */
+  --color-success: #8dd4b0;
+  --color-warning: #f5c77e;
+  --color-danger: #f29c9f;
+  --color-info: #89c4e8;
+
+  /* 中性色（暖灰色调） */
+  --color-text-primary: #4a3f44;
+  --color-text-secondary: #8c7d82;
+  --color-text-light: #b8a9ae;
+  --color-text-placeholder: #d4c8cc;
+
+  /* 背景色（奶油暖调） */
+  --color-bg-page: #fdf6f0;
+  --color-bg-card: #ffffff;
+  --color-bg-input: #faf5f2;
+  --color-bg-hover: #f8f0eb;
+
+  /* 边框（暖色调） */
+  --color-border: #f0e4e0;
+  --color-border-light: #f5ece8;
+
+  /* 阴影（更柔和轻盈） */
+  --shadow-xs: 0 2rpx 8rpx rgba(180, 140, 130, 0.06);
+  --shadow-sm: 0 4rpx 16rpx rgba(180, 140, 130, 0.08);
+  --shadow-md: 0 8rpx 28rpx rgba(180, 140, 130, 0.10);
+  --shadow-lg: 0 16rpx 48rpx rgba(180, 140, 130, 0.14);
+  --shadow-primary: 0 4rpx 20rpx rgba(242, 156, 159, 0.25);
+  --shadow-accent: 0 4rpx 20rpx rgba(245, 199, 126, 0.25);
+
+  /* 圆角（更圆润可爱） */
+  --radius-sm: 14rpx;
+  --radius-md: 22rpx;
+  --radius-lg: 30rpx;
+  --radius-xl: 44rpx;
+  --radius-full: 9999rpx;
+
+  /* 间距（基于 8rpx 网格） */
+  --spacing-xs: 8rpx;
+  --spacing-sm: 16rpx;
+  --spacing-md: 24rpx;
+  --spacing-lg: 32rpx;
+  --spacing-xl: 48rpx;
+
+  /* 字体大小 */
+  --font-size-xs: 22rpx;
+  --font-size-sm: 26rpx;
+  --font-size-base: 28rpx;
+  --font-size-md: 30rpx;
+  --font-size-lg: 34rpx;
+  --font-size-xl: 40rpx;
+  --font-size-xxl: 48rpx;
+
+  /* 字重 */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* 过渡动画 */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* ===== 2. 全局基础样式 ===== */
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 清除默认样式 */
+view, text, image, scroll-view, swiper, input, textarea, button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== 3. 文字工具类 ===== */
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-accent { color: var(--color-accent); }
+.text-success { color: var(--color-success); }
+.text-warning { color: var(--color-warning); }
+.text-danger { color: var(--color-danger); }
+
+.text-bold { font-weight: var(--font-weight-bold); }
+.text-semibold { font-weight: var(--font-weight-semibold); }
+.text-medium { font-weight: var(--font-weight-medium); }
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ===== 4. 布局工具类 ===== */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-1 { flex: 1; }
+
+.items-start { align-items: flex-start; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.items-stretch { align-items: stretch; }
+
+.justify-start { justify-content: flex-start; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+
+.gap-xs { gap: var(--spacing-xs); }
+.gap-sm { gap: var(--spacing-sm); }
+.gap-md { gap: var(--spacing-md); }
+.gap-lg { gap: var(--spacing-lg); }
+
+/* ===== 5. 间距工具类 ===== */
+.m-0 { margin: 0; }
+.mt-xs { margin-top: var(--spacing-xs); }
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+.mb-xs { margin-bottom: var(--spacing-xs); }
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+.p-0 { padding: 0; }
+.p-xs { padding: var(--spacing-xs); }
+.p-sm { padding: var(--spacing-sm); }
+.p-md { padding: var(--spacing-md); }
+.p-lg { padding: var(--spacing-lg); }
+
+/* ===== 6. 卡片组件 ===== */
+.card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.card:hover,
+.card:active {
+  transform: translateY(-4rpx);
+  box-shadow: var(--shadow-md);
+}
+
+.card-flat {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+}
+
+/* 柔和粉色卡片 */
+.card-soft {
+  background: linear-gradient(135deg, #fff5f5 0%, #fff9f7 100%);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ===== 7. 按钮系统 ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 40rpx;
+  border-radius: var(--radius-xl);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+
+  &:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  &:active::after {
+    width: 200rpx;
+    height: 200rpx;
+  }
+}
+
+.btn-primary {
+  background: var(--color-primary-gradient);
+  color: white;
+  box-shadow: var(--shadow-primary);
+}
+
+.btn-secondary {
+  background: var(--color-secondary-gradient);
+  color: white;
+  box-shadow: 0 4rpx 16rpx rgba(137, 196, 232, 0.3);
+}
+
+.btn-accent {
+  background: var(--color-accent-gradient);
+  color: white;
+  box-shadow: var(--shadow-accent);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2rpx solid var(--color-primary);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.btn-sm {
+  padding: 14rpx 28rpx;
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-lg);
+}
+
+.btn-lg {
+  padding: 26rpx 52rpx;
+  font-size: var(--font-size-md);
+  border-radius: var(--radius-xl);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-round {
+  border-radius: var(--radius-full);
+}
+
+/* 图标按钮 */
+.btn-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+}
+
+/* 浮动操作按钮 (FAB) */
+.fab {
+  position: fixed;
+  bottom: 180rpx;
+  right: 32rpx;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: var(--color-primary-gradient);
+  color: white;
+  font-size: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg), var(--shadow-primary);
+  z-index: 999;
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+/* ===== 8. 输入框组件 ===== */
+.input-group {
+  margin-bottom: var(--spacing-md);
+}
+
+.input-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.input-field {
+  width: 100%;
+  height: 96rpx;
+  padding: 0 var(--spacing-md);
+  background: var(--color-bg-input);
+  border-radius: var(--radius-lg);
+  border: 2rpx solid transparent;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  transition: all var(--transition-base);
+
+  &:focus {
+    background: white;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4rpx rgba(242, 156, 159, 0.12);
+  }
+
+  &::placeholder {
+    color: var(--color-text-placeholder);
+  }
+}
+
+textarea.input-field {
+  height: auto;
+  min-height: 200rpx;
+  padding: var(--spacing-md);
+  resize: none;
+}
+
+/* ===== 9. 徽章/标签 ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 14rpx;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+}
+
+.badge-primary {
+  background: rgba(242, 156, 159, 0.12);
+  color: var(--color-primary-dark);
+}
+
+.badge-success {
+  background: rgba(141, 212, 176, 0.15);
+  color: #5baa82;
+}
+
+.badge-warning {
+  background: rgba(245, 199, 126, 0.18);
+  color: #c49a4a;
+}
+
+.badge-info {
+  background: rgba(137, 196, 232, 0.15);
+  color: #5a95c0;
+}
+
+.badge-dot {
+  width: 18rpx;
+  height: 18rpx;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* ===== 10. 价格显示 ===== */
+.price {
+  color: var(--color-primary-dark);
+  font-weight: var(--font-weight-bold);
+
+  .symbol {
+    font-size: 0.75em;
+  }
+
+  .integer {
+    font-size: 1.2em;
+  }
+
+  .decimal {
+    font-size: 0.85em;
+  }
+}
+
+.price-original {
+  color: var(--color-text-light);
+  text-decoration: line-through;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+  margin-left: var(--spacing-xs);
+}
+
+/* ===== 11. 加载状态 ===== */
+.loading-spinner {
+  width: 64rpx;
+  height: 64rpx;
+  border: 6rpx solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f5ece8 25%, #efe3df 50%, #f5ece8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ===== 12. 空状态 ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx var(--spacing-lg);
+
+  .empty-icon {
+    font-size: 160rpx;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.5;
+  }
+
+  .empty-title {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .empty-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    text-align: center;
+    max-width: 480rpx;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .empty-action {
+    min-width: 280rpx;
+  }
+}
+
+/* ===== 13. 列表项 ===== */
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md) 0;
+  border-bottom: 1rpx solid var(--color-border-light);
+  transition: background-color var(--transition-fast);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:active {
+    background-color: var(--color-bg-hover);
+  }
+
+  .item-icon {
+    width: 88rpx;
+    height: 88rpx;
+    border-radius: var(--radius-md);
+    margin-right: var(--spacing-md);
+    background: var(--color-bg-input);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40rpx;
+  }
+
+  .item-content {
+    flex: 1;
+
+    .item-title {
+      font-size: var(--font-size-base);
+      color: var(--color-text-primary);
+      margin-bottom: 6rpx;
+    }
+
+    .item-desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-light);
+    }
+  }
+
+  .item-arrow {
+    font-size: 32rpx;
+    color: var(--color-text-light);
+    margin-left: var(--spacing-sm);
+  }
+}
+
+/* ===== 14. 分割线 ===== */
+.divider {
+  height: 1rpx;
+  background: var(--color-border-light);
+  margin: var(--spacing-md) 0;
+}
+
+.divider-section {
+  height: 20rpx;
+  background: var(--color-bg-page);
+}
+
+/* ===== 15. 动画效果 ===== */
+.fade-in {
+  animation: fadeIn var(--transition-base) ease forwards;
+}
+
+.slide-up {
+  animation: slideUp 0.4s ease forwards;
+}
+
+.scale-in {
+  animation: scaleIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 脉冲动画（用于强调元素） */
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* 柔和呼吸动画（母婴主题特色） */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+/* ===== 16. 安全区域适配 ===== */
+.safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-area-top {
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+}
+
+/* ===== 17. 滚动条美化（仅Web端生效）===== */
+::-webkit-scrollbar {
+  width: 6rpx;
+  height: 6rpx;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+
+  &:hover {
+    background: var(--color-text-light);
+  }
+}

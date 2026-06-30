@@ -1,0 +1,67 @@
+/**
+ * BabyCity 母婴商城 - uni-app 样式变量
+ * 温暖柔和的母婴主题配色
+ */
+
+/* 颜色变量 - 柔和母婴色系 */
+
+/* 行为相关颜色 */
+$uni-color-primary: #f29c9f;
+$uni-color-success: #8dd4b0;
+$uni-color-warning: #f5c77e;
+$uni-color-error: #f29c9f;
+
+/* 文字基本颜色 */
+$uni-text-color:#4a3f44;//基本色
+$uni-text-color-inverse:#fff;//反色
+$uni-text-color-grey:#b8a9ae;//辅助灰色
+$uni-text-color-placeholder: #d4c8cc;
+$uni-text-color-disable:#d4c8cc;
+
+/* 背景颜色 */
+$uni-bg-color:#ffffff;
+$uni-bg-color-grey:#fdf6f0;
+$uni-bg-color-hover:#f8f0eb;//点击状态颜色
+$uni-bg-color-mask:rgba(74, 63, 68, 0.4);//遮罩颜色
+
+/* 边框颜色 */
+$uni-border-color:#f0e4e0;
+
+/* 尺寸变量 */
+
+/* 文字尺寸 */
+$uni-font-size-sm:12px;
+$uni-font-size-base:14px;
+$uni-font-size-lg:16px;
+
+/* 图片尺寸 */
+$uni-img-size-sm:20px;
+$uni-img-size-base:26px;
+$uni-img-size-lg:40px;
+
+/* Border Radius - 更圆润 */
+$uni-border-radius-sm: 4px;
+$uni-border-radius-base: 8px;
+$uni-border-radius-lg: 12px;
+$uni-border-radius-circle: 50%;
+
+/* 水平间距 */
+$uni-spacing-row-sm: 5px;
+$uni-spacing-row-base: 10px;
+$uni-spacing-row-lg: 15px;
+
+/* 垂直间距 */
+$uni-spacing-col-sm: 4px;
+$uni-spacing-col-base: 8px;
+$uni-spacing-col-lg: 12px;
+
+/* 透明度 */
+$uni-opacity-disabled: 0.3; // 组件禁用态的透明度
+
+/* 文章场景相关 */
+$uni-color-title: #4a3f44; // 文章标题颜色
+$uni-font-size-title:20px;
+$uni-color-subtitle: #8c7d82; // 二级标题颜色
+$uni-font-size-subtitle:26px;
+$uni-color-paragraph: #6b5e63; // 文章段落颜色
+$uni-font-size-paragraph:15px;
